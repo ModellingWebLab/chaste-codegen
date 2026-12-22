@@ -1,4 +1,5 @@
 import os
+import re
 
 import cellmlmanip
 import pytest
@@ -15,6 +16,7 @@ from chaste_codegen import (
 from chaste_codegen._rdf import OXMETA
 from chaste_codegen.tests.conftest import (
     CELLML_FOLDER,
+    TESTS_FOLDER,
     cache_model,
     compare_model_against_reference,
     load_chaste_models,
@@ -398,4 +400,64 @@ def test_stimulus_not_tagged():
 
     with pytest.raises(CodegenError, match='Ionic variables should not be a function of time. '
                                            'This is often caused by missing membrane_stimulus_current tag.'):
+        add_conversions(chaste_model)
+
+
+# The 4 currents summed in dV/dt in test_stimulus_sign_currents_missing_units.cellml
+DVDT_CURRENTS = {'calcium$caiont', 'chloride$clont_v', 'potassium$kiont_v', 'sodium$naiont'}
+
+
+@pytest.mark.parametrize('currents_have_units', [False, True])
+def test_stimulus_sign_currents_missing_units(caplog, tmp_path, currents_have_units):
+    """ Check the stimulus sign and i_ionic are right when currents don't have the same units as the stimulus.
+
+    The model has dV/dt = -(naiont + kiont_v + caiont + clont_v + In), where the stimulus In is fully annotated and in
+    A_per_F but the other currents are dimensionless. The results should be the same as when they are in A_per_F.
+    See https://github.com/ModellingWebLab/chaste-codegen/issues/315"""
+    LOGGER.info('Testing stimulus sign with currents missing units\n')
+    model_file = os.path.join(TESTS_FOLDER, 'test_stimulus_sign_currents_missing_units.cellml')
+
+    if currents_have_units:
+        with open(model_file) as f:
+            cellml = f.read()
+        for current in DVDT_CURRENTS:
+            cellml, count = re.subn('(<variable name="' + current.split('$')[1] + '" units=")dimensionless"',
+                                    r'\g<1>A_per_F"', cellml)
+            assert count > 0
+        model_file = str(tmp_path / 'currents_with_units.cellml')
+        with open(model_file, 'w') as f:
+            f.write(cellml)
+
+    model = load_model_with_conversions(model_file)
+
+    # In is subtracted in dV/dt and Chaste's stimulus is negative, so to depolarise the sign should not be changed
+    stimulus = model.get_definition(model.membrane_stimulus_current_converted).rhs
+    assert str(stimulus).startswith('GetIntracellularAreaStimulus(')
+
+    # i_ionic should be the sum of all the currents, without the stimulus or its amplitude
+    i_ionic = model.get_definition(model.i_ionic_lhs).rhs
+    stimulus_current = model.membrane_stimulus_current_orig
+    i_ionic = i_ionic.xreplace({stimulus_current: sp.Integer(0)})  # set to 0 in the generated code
+    assert {var.name for var in i_ionic.free_symbols} == DVDT_CURRENTS
+    assert sp.simplify(i_ionic - model._config_capacitance_call * sum(i_ionic.free_symbols)) == 0
+    assert [eq.rhs for eq in model.extended_ionic_vars if eq.lhs == stimulus_current] in ([], [0.0])
+
+    # Only warn if there are units to fix
+    assert ('not all currents in dV/dt have units matching the stimulus current' in caplog.text) != currents_have_units
+
+
+def test_stimulus_without_effect():
+    """ Check a stimulus current that does not affect dV/dt throws an error, as its sign can't be determined"""
+    LOGGER.info('Testing stimulus without effect on dV/dt\n')
+    chaste_model = cellmlmanip.load_model(
+        os.path.join(TESTS_FOLDER, 'test_stimulus_sign_currents_missing_units.cellml'))
+
+    # Take the stimulus out of dV/dt
+    stimulus = chaste_model.get_variable_by_ontology_term((OXMETA, 'membrane_stimulus_current'))
+    dvdt_eq = next(eq for eq in chaste_model.equations
+                   if isinstance(eq.lhs, sp.Derivative) and eq.lhs.args[0].name == 'membrane$V')
+    chaste_model.remove_equation(dvdt_eq)
+    chaste_model.add_equation(sp.Eq(dvdt_eq.lhs, dvdt_eq.rhs.xreplace({stimulus: sp.Integer(0)})))
+
+    with pytest.raises(CodegenError, match='Could not determine the sign of membrane_stimulus_current'):
         add_conversions(chaste_model)

@@ -1,0 +1,5000 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model xmlns="http://www.cellml.org/cellml/1.0#" xmlns:cellml="http://www.cellml.org/cellml/1.0#" xmlns:cmeta="http://www.cellml.org/metadata/1.0#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" name="livshitz_2007_canine">
+  <units name="A_per_F">
+    <unit units="gram" multiplier="1000"/>
+    <unit units="metre" exponent="2.0"/>
+    <unit units="second" exponent="-4.0"/>
+    <unit units="ampere" exponent="-1.0"/>
+  </units>
+  <units name="mV">
+    <unit units="gram"/>
+    <unit units="metre" exponent="2.0"/>
+    <unit units="second" exponent="-3.0"/>
+    <unit units="ampere" exponent="-1.0"/>
+  </units>
+  <units name="ms">
+    <unit units="second" multiplier="0.001"/>
+  </units>
+  <units name="per_mV">
+    <unit units="gram" exponent="-1.0"/>
+    <unit units="metre" exponent="-2.0"/>
+    <unit units="second" exponent="3.0"/>
+    <unit units="ampere"/>
+  </units>
+  <component name="buffers">
+    <variable name="BSLmax" units="dimensionless" initial_value="1.124"/>
+    <variable name="BSRmax" units="dimensionless" initial_value="0.047"/>
+    <variable name="KmBSL" units="dimensionless" initial_value="0.0087"/>
+    <variable name="KmBSR" units="dimensionless" initial_value="0.00087"/>
+    <variable name="bjsr" units="dimensionless"/>
+    <variable name="bmyo" units="dimensionless"/>
+    <variable name="bss" units="dimensionless"/>
+    <variable name="ca_T" units="dimensionless" public_interface="in"/>
+    <variable name="ca_i" units="dimensionless" public_interface="out"/>
+    <variable name="cass" units="dimensionless" public_interface="out"/>
+    <variable name="cass_T" units="dimensionless" public_interface="in"/>
+    <variable name="cjsr" units="dimensionless"/>
+    <variable name="cmdnbar" units="dimensionless" initial_value="0.05"/>
+    <variable name="cmyo" units="dimensionless"/>
+    <variable name="csqnbar" units="dimensionless" initial_value="10.0"/>
+    <variable name="css" units="dimensionless"/>
+    <variable name="dmyo" units="dimensionless"/>
+    <variable name="dss_" units="dimensionless"/>
+    <variable name="jsr" units="dimensionless" public_interface="out"/>
+    <variable name="jsr_T" units="dimensionless" public_interface="in"/>
+    <variable name="kmcmdn" units="dimensionless" initial_value="0.00238"/>
+    <variable name="kmcsqn" units="dimensionless" initial_value="0.8"/>
+    <variable name="kmtrpn" units="dimensionless" initial_value="0.0005"/>
+    <variable name="trpnbar" units="dimensionless" initial_value="0.07"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>bjsr</ci>
+        <apply>
+          <minus/>
+          <apply>
+            <plus/>
+            <ci>csqnbar</ci>
+            <ci>kmcsqn</ci>
+          </apply>
+          <ci>jsr_T</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bmyo</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <ci>cmdnbar</ci>
+                <ci>trpnbar</ci>
+              </apply>
+              <ci>ca_T</ci>
+            </apply>
+            <ci>kmtrpn</ci>
+          </apply>
+          <ci>kmcmdn</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bss</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <ci>BSLmax</ci>
+                <ci>BSRmax</ci>
+              </apply>
+              <ci>cass_T</ci>
+            </apply>
+            <ci>KmBSR</ci>
+          </apply>
+          <ci>KmBSL</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ca_i</ci>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">2.0</cn>
+                <apply>
+                  <root/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <times/>
+                      <ci>bmyo</ci>
+                      <ci>bmyo</ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">3.0</cn>
+                      <ci>cmyo</ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <cn cellml:units="dimensionless">3.0</cn>
+            </apply>
+            <apply>
+              <cos/>
+              <apply>
+                <divide/>
+                <apply>
+                  <arccos/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <minus/>
+                        <apply>
+                          <times/>
+                          <apply>
+                            <times/>
+                            <cn cellml:units="dimensionless">9.0</cn>
+                            <ci>bmyo</ci>
+                          </apply>
+                          <ci>cmyo</ci>
+                        </apply>
+                        <apply>
+                          <times/>
+                          <apply>
+                            <times/>
+                            <apply>
+                              <times/>
+                              <cn cellml:units="dimensionless">2.0</cn>
+                              <ci>bmyo</ci>
+                            </apply>
+                            <ci>bmyo</ci>
+                          </apply>
+                          <ci>bmyo</ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <times/>
+                        <cn cellml:units="dimensionless">27.0</cn>
+                        <ci>dmyo</ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">2.0</cn>
+                      <apply>
+                        <power/>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <times/>
+                            <ci>bmyo</ci>
+                            <ci>bmyo</ci>
+                          </apply>
+                          <apply>
+                            <times/>
+                            <cn cellml:units="dimensionless">3.0</cn>
+                            <ci>cmyo</ci>
+                          </apply>
+                        </apply>
+                        <cn cellml:units="dimensionless">1.5</cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <divide/>
+            <ci>bmyo</ci>
+            <cn cellml:units="dimensionless">3.0</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>cass</ci>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">2.0</cn>
+                <apply>
+                  <root/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <times/>
+                      <ci>bss</ci>
+                      <ci>bss</ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">3.0</cn>
+                      <ci>css</ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <cn cellml:units="dimensionless">3.0</cn>
+            </apply>
+            <apply>
+              <cos/>
+              <apply>
+                <divide/>
+                <apply>
+                  <arccos/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <minus/>
+                        <apply>
+                          <times/>
+                          <apply>
+                            <times/>
+                            <cn cellml:units="dimensionless">9.0</cn>
+                            <ci>bss</ci>
+                          </apply>
+                          <ci>css</ci>
+                        </apply>
+                        <apply>
+                          <times/>
+                          <apply>
+                            <times/>
+                            <apply>
+                              <times/>
+                              <cn cellml:units="dimensionless">2.0</cn>
+                              <ci>bss</ci>
+                            </apply>
+                            <ci>bss</ci>
+                          </apply>
+                          <ci>bss</ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <times/>
+                        <cn cellml:units="dimensionless">27.0</cn>
+                        <ci>dss_</ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">2.0</cn>
+                      <apply>
+                        <power/>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <times/>
+                            <ci>bss</ci>
+                            <ci>bss</ci>
+                          </apply>
+                          <apply>
+                            <times/>
+                            <cn cellml:units="dimensionless">3.0</cn>
+                            <ci>css</ci>
+                          </apply>
+                        </apply>
+                        <cn cellml:units="dimensionless">1.5</cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <divide/>
+            <ci>bss</ci>
+            <cn cellml:units="dimensionless">3.0</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>cjsr</ci>
+        <apply>
+          <times/>
+          <ci>jsr_T</ci>
+          <ci>kmcsqn</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>cmyo</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci>kmcmdn</ci>
+                <ci>kmtrpn</ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci>ca_T</ci>
+                <apply>
+                  <plus/>
+                  <ci>kmtrpn</ci>
+                  <ci>kmcmdn</ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci>trpnbar</ci>
+              <ci>kmcmdn</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>cmdnbar</ci>
+            <ci>kmtrpn</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>css</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci>KmBSL</ci>
+                <ci>KmBSR</ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci>cass_T</ci>
+                <apply>
+                  <plus/>
+                  <ci>KmBSR</ci>
+                  <ci>KmBSL</ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci>BSRmax</ci>
+              <ci>KmBSL</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>BSLmax</ci>
+            <ci>KmBSR</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dmyo</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <ci>kmtrpn</ci>
+            </apply>
+            <ci>kmcmdn</ci>
+          </apply>
+          <ci>ca_T</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dss_</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <ci>KmBSR</ci>
+            </apply>
+            <ci>KmBSL</ci>
+          </apply>
+          <ci>cass_T</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>jsr</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <ci>bjsr</ci>
+            </apply>
+            <cn cellml:units="dimensionless">2.0</cn>
+          </apply>
+          <apply>
+            <divide/>
+            <apply>
+              <root/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci>bjsr</ci>
+                  <ci>bjsr</ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn cellml:units="dimensionless">4.0</cn>
+                  <ci>cjsr</ci>
+                </apply>
+              </apply>
+            </apply>
+            <cn cellml:units="dimensionless">2.0</cn>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="calcium">
+    <variable name="ICaL" units="dimensionless" public_interface="in"/>
+    <variable name="ICab" units="mV" public_interface="in"/>
+    <variable name="INaCa" units="dimensionless" public_interface="in"/>
+    <variable name="IpCa" units="dimensionless" public_interface="in"/>
+    <variable name="caiont" units="dimensionless" public_interface="out"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>caiont</ci>
+        <apply>
+          <minus/>
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <ci>ICaL</ci>
+              <ci>ICab</ci>
+            </apply>
+            <ci>IpCa</ci>
+          </apply>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">2.0</cn>
+            <ci>INaCa</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="camk">
+    <variable name="CaMK0" units="dimensionless" initial_value="0.05"/>
+    <variable name="Cactive" units="dimensionless" public_interface="out"/>
+    <variable name="Ctrap" units="dimensionless" initial_value="2.12207433689300014e-02"/>
+    <variable name="Km" units="dimensionless" initial_value="0.0015"/>
+    <variable name="alphaCamK" units="dimensionless" initial_value="0.05"/>
+    <variable name="betaCamK" units="dimensionless" initial_value="0.00068"/>
+    <variable name="cass" units="dimensionless" public_interface="in"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>Cactive</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci>CaMK0</ci>
+              <apply>
+                <minus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <ci>Ctrap</ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <divide/>
+                <ci>Km</ci>
+                <ci>cass</ci>
+              </apply>
+            </apply>
+          </apply>
+          <ci>Ctrap</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>Ctrap</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <ci>alphaCamK</ci>
+              <ci>Cactive</ci>
+            </apply>
+            <apply>
+              <minus/>
+              <ci>Cactive</ci>
+              <ci>Ctrap</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>betaCamK</ci>
+            <ci>Ctrap</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="cell">
+    <variable name="AF" units="dimensionless" public_interface="out"/>
+    <variable name="Acap" units="dimensionless"/>
+    <variable name="Clo" units="dimensionless" public_interface="out" initial_value="100.0"/>
+    <variable name="F" units="dimensionless" public_interface="out" initial_value="96485.0"/>
+    <variable name="R" units="dimensionless" initial_value="8314.0"/>
+    <variable name="RTF" units="dimensionless"/>
+    <variable name="Temp" units="dimensionless" initial_value="310.0"/>
+    <variable name="a" units="dimensionless" initial_value="0.0011"/>
+    <variable name="ageo" units="dimensionless"/>
+    <variable name="ca_o" units="dimensionless" public_interface="out" initial_value="1.8"/>
+    <variable name="frt" units="dimensionless" public_interface="out"/>
+    <variable name="k_o" units="dimensionless" public_interface="out" initial_value="5.4"/>
+    <variable name="l" units="dimensionless" initial_value="0.01"/>
+    <variable name="na_o" units="dimensionless" public_interface="out" initial_value="140.0"/>
+    <variable name="vcell" units="dimensionless"/>
+    <variable name="vjsr" units="dimensionless" public_interface="out"/>
+    <variable name="vmyo" units="dimensionless" public_interface="out"/>
+    <variable name="vnsr" units="dimensionless" public_interface="out"/>
+    <variable name="vsr" units="dimensionless"/>
+    <variable name="vss" units="dimensionless" public_interface="out"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>AF</ci>
+        <apply>
+          <divide/>
+          <ci>Acap</ci>
+          <ci>F</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>Acap</ci>
+        <apply>
+          <times/>
+          <ci>ageo</ci>
+          <cn cellml:units="dimensionless">2.0</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>RTF</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <ci>frt</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ageo</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">2.0</cn>
+                <cn cellml:units="dimensionless">3.14159265358979001</cn>
+              </apply>
+              <ci>a</ci>
+            </apply>
+            <ci>a</ci>
+          </apply>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">2.0</cn>
+                <cn cellml:units="dimensionless">3.14159265358979001</cn>
+              </apply>
+              <ci>a</ci>
+            </apply>
+            <ci>l</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>frt</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <divide/>
+            <ci>F</ci>
+            <ci>Temp</ci>
+          </apply>
+          <ci>R</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vcell</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">1000.0</cn>
+                <cn cellml:units="dimensionless">3.14159265358979001</cn>
+              </apply>
+              <ci>a</ci>
+            </apply>
+            <ci>a</ci>
+          </apply>
+          <ci>l</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vjsr</ci>
+        <apply>
+          <times/>
+          <ci>vcell</ci>
+          <cn cellml:units="dimensionless">0.0048</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vmyo</ci>
+        <apply>
+          <times/>
+          <ci>vcell</ci>
+          <cn cellml:units="dimensionless">0.68</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vnsr</ci>
+        <apply>
+          <times/>
+          <ci>vcell</ci>
+          <cn cellml:units="dimensionless">0.0552</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vsr</ci>
+        <apply>
+          <times/>
+          <ci>vcell</ci>
+          <cn cellml:units="dimensionless">0.06</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>vss</ci>
+        <apply>
+          <times/>
+          <ci>vcell</ci>
+          <cn cellml:units="dimensionless">0.02</cn>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="chloride">
+    <variable name="IClb" units="mV" public_interface="in"/>
+    <variable name="In" units="A_per_F" public_interface="in"/>
+    <variable name="Ito2" units="dimensionless" public_interface="in"/>
+    <variable name="clont" units="A_per_F" public_interface="out"/>
+    <variable name="clont_v" units="dimensionless" public_interface="out"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>clont</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <ci>IClb</ci>
+            <ci>Ito2</ci>
+          </apply>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.5</cn>
+            <ci>In</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>clont_v</ci>
+        <apply>
+          <plus/>
+          <ci>IClb</ci>
+          <ci>Ito2</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="conc">
+    <variable name="AF" units="dimensionless" public_interface="in"/>
+    <variable name="CL_i" units="dimensionless" public_interface="out" initial_value="1.56906291066999994e+01"/>
+    <variable name="CTKCl" units="dimensionless" public_interface="in"/>
+    <variable name="CTNaCl" units="dimensionless" public_interface="in"/>
+    <variable name="ICaL" units="dimensionless" public_interface="in"/>
+    <variable name="ICab" units="mV" public_interface="in"/>
+    <variable name="INaCa" units="dimensionless" public_interface="in"/>
+    <variable name="IpCa" units="dimensionless" public_interface="in"/>
+    <variable name="Irel" units="dimensionless" public_interface="in"/>
+    <variable name="ca_T" units="dimensionless" public_interface="out" initial_value="1.45211150345400004e-02"/>
+    <variable name="cass_T" units="dimensionless" public_interface="out" initial_value="1.90446402935099991e-02"/>
+    <variable name="clont" units="A_per_F" public_interface="in"/>
+    <variable name="idiff" units="dimensionless" public_interface="in"/>
+    <variable name="ileak" units="dimensionless" public_interface="in"/>
+    <variable name="itr" units="dimensionless" public_interface="in"/>
+    <variable name="iup" units="dimensionless" public_interface="in"/>
+    <variable name="jsr_T" units="dimensionless" public_interface="out" initial_value="7.86702904671699965"/>
+    <variable name="k_i" units="dimensionless" public_interface="out" initial_value="1.35663284647399990e+02"/>
+    <variable name="kiont" units="A_per_F" public_interface="in"/>
+    <variable name="na_i" units="dimensionless" public_interface="out" initial_value="1.26986986042800005e+01"/>
+    <variable name="naiont" units="dimensionless" public_interface="in"/>
+    <variable name="nsr" units="dimensionless" public_interface="out" initial_value="1.58916426781800002"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <variable name="vjsr" units="dimensionless" public_interface="in"/>
+    <variable name="vmyo" units="dimensionless" public_interface="in"/>
+    <variable name="vnsr" units="dimensionless" public_interface="in"/>
+    <variable name="vss" units="dimensionless" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>CL_i</ci>
+        </apply>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci>clont</ci>
+                <ci>AF</ci>
+              </apply>
+              <ci>vmyo</ci>
+            </apply>
+            <ci>CTNaCl</ci>
+          </apply>
+          <ci>CTKCl</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>ca_T</ci>
+        </apply>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <plus/>
+                      <ci>ICab</ci>
+                      <ci>IpCa</ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">2.0</cn>
+                      <ci>INaCa</ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <ci>AF</ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci>vmyo</ci>
+                <cn cellml:units="dimensionless">2.0</cn>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci>ileak</ci>
+                  <ci>iup</ci>
+                </apply>
+                <ci>vnsr</ci>
+              </apply>
+              <ci>vmyo</ci>
+            </apply>
+          </apply>
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci>idiff</ci>
+              <ci>vss</ci>
+            </apply>
+            <ci>vmyo</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>cass_T</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci>ICaL</ci>
+                </apply>
+                <ci>AF</ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci>vss</ci>
+                <cn cellml:units="dimensionless">2.0</cn>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci>Irel</ci>
+                <ci>vjsr</ci>
+              </apply>
+              <ci>vss</ci>
+            </apply>
+          </apply>
+          <ci>idiff</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>jsr_T</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <ci>itr</ci>
+          <ci>Irel</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>k_i</ci>
+        </apply>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci>kiont</ci>
+              </apply>
+              <ci>AF</ci>
+            </apply>
+            <ci>vmyo</ci>
+          </apply>
+          <ci>CTKCl</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>na_i</ci>
+        </apply>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci>naiont</ci>
+              </apply>
+              <ci>AF</ci>
+            </apply>
+            <ci>vmyo</ci>
+          </apply>
+          <ci>CTNaCl</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>nsr</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <minus/>
+            <ci>iup</ci>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci>itr</ci>
+                <ci>vjsr</ci>
+              </apply>
+              <ci>vnsr</ci>
+            </apply>
+          </apply>
+          <ci>ileak</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ctrans">
+    <variable name="CTKCl" units="dimensionless" public_interface="out"/>
+    <variable name="CTKClmax" units="dimensionless" initial_value="7.07559999999999965e-06"/>
+    <variable name="CTNaCl" units="dimensionless" public_interface="out"/>
+    <variable name="CTNaClmax" units="dimensionless" initial_value="9.84429999999999992e-06"/>
+    <variable name="ECl" units="dimensionless" public_interface="in"/>
+    <variable name="EK" units="dimensionless" public_interface="in"/>
+    <variable name="ENa" units="dimensionless" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>CTKCl</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>CTKClmax</ci>
+            <apply>
+              <minus/>
+              <ci>EK</ci>
+              <ci>ECl</ci>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <ci>EK</ci>
+              <ci>ECl</ci>
+            </apply>
+            <cn cellml:units="dimensionless">87.8251</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>CTNaCl</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>CTNaClmax</ci>
+            <apply>
+              <power/>
+              <apply>
+                <minus/>
+                <ci>ENa</ci>
+                <ci>ECl</ci>
+              </apply>
+              <cn cellml:units="dimensionless">4.0</cn>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <apply>
+              <power/>
+              <apply>
+                <minus/>
+                <ci>ENa</ci>
+                <ci>ECl</ci>
+              </apply>
+              <cn cellml:units="dimensionless">4.0</cn>
+            </apply>
+            <apply>
+              <power/>
+              <cn cellml:units="dimensionless">87.8251</cn>
+              <cn cellml:units="dimensionless">4.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="engine">
+    <variable name="time" units="ms" public_interface="out" cmeta:id="time"/>
+  </component>
+  <component name="ical">
+    <variable name="Cactive" units="dimensionless" public_interface="in"/>
+    <variable name="Delta" units="dimensionless"/>
+    <variable name="F" units="dimensionless" public_interface="in"/>
+    <variable name="ICaL" units="dimensionless" public_interface="out" cmeta:id="ICaL"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="ca_o" units="dimensionless" public_interface="in"/>
+    <variable name="cass" units="dimensionless" public_interface="in"/>
+    <variable name="d" units="dimensionless" initial_value="3.92490868999200007e-12"/>
+    <variable name="dp" units="dimensionless" initial_value="8.98271864914299911"/>
+    <variable name="dpss" units="dimensionless"/>
+    <variable name="dss" units="dimensionless"/>
+    <variable name="dss0" units="dimensionless"/>
+    <variable name="dss1" units="dimensionless"/>
+    <variable name="f" units="dimensionless" initial_value="9.99961947319500055e-01"/>
+    <variable name="f2" units="dimensionless" initial_value="9.92400738950499961e-01"/>
+    <variable name="f2ss" units="dimensionless"/>
+    <variable name="fca" units="dimensionless" initial_value="9.71842654337800038e-01"/>
+    <variable name="fca2" units="dimensionless" initial_value="8.92544902419399988e-01"/>
+    <variable name="fca2ss" units="dimensionless"/>
+    <variable name="fcass" units="dimensionless"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="fss" units="dimensionless"/>
+    <variable name="gacai" units="dimensionless" initial_value="1.0"/>
+    <variable name="gacao" units="dimensionless" public_interface="out" initial_value="0.341"/>
+    <variable name="ibarca" units="mV"/>
+    <variable name="pca" units="dimensionless" initial_value="0.000243" cmeta:id="pca"/>
+    <variable name="taud" units="dimensionless"/>
+    <variable name="tauf" units="dimensionless"/>
+    <variable name="tauf2" units="dimensionless"/>
+    <variable name="taufca" units="dimensionless"/>
+    <variable name="taufca2" units="dimensionless"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>Delta</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">10.0</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <divide/>
+                <cn cellml:units="dimensionless">0.15</cn>
+                <ci>Cactive</ci>
+              </apply>
+            </apply>
+          </apply>
+          <cn cellml:units="dimensionless">2.0</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ICaL</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <power/>
+                    <ci>d</ci>
+                    <ci>dp</ci>
+                  </apply>
+                  <ci>f</ci>
+                </apply>
+                <ci>f2</ci>
+              </apply>
+              <ci>fca</ci>
+            </apply>
+            <ci>fca2</ci>
+          </apply>
+          <ci>ibarca</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>d</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>dss</ci>
+            <ci>d</ci>
+          </apply>
+          <ci>taud</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>dp</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>dpss</ci>
+            <ci>dp</ci>
+          </apply>
+          <cn cellml:units="dimensionless">10.0</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dpss</ci>
+        <apply>
+          <minus/>
+          <cn cellml:units="dimensionless">9.0</cn>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">8.0</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">65.0</cn>
+                    </apply>
+                  </apply>
+                  <cn cellml:units="dimensionless">3.4</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dss</ci>
+        <apply>
+          <times/>
+          <ci>dss0</ci>
+          <ci>dss1</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dss0</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">4.0</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">6.74</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dss1</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">60.0</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">2.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>f</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>fss</ci>
+            <ci>f</ci>
+          </apply>
+          <ci>tauf</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>f2</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>f2ss</ci>
+            <ci>f2</ci>
+          </apply>
+          <ci>tauf2</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>f2ss</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">0.77</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">17.12</cn>
+                  </apply>
+                  <cn cellml:units="dimensionless">7.0</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <cn cellml:units="dimensionless">0.23</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>fca</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>fcass</ci>
+            <ci>fca</ci>
+          </apply>
+          <ci>taufca</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>fca2</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>fca2ss</ci>
+            <ci>fca2</ci>
+          </apply>
+          <ci>taufca2</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>fca2ss</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <minus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <divide/>
+              <ci>ICaL</ci>
+              <cn cellml:units="dimensionless">0.01</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>fcass</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <cn cellml:units="dimensionless">0.3</cn>
+              <apply>
+                <minus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <divide/>
+                  <ci>ICaL</ci>
+                  <cn cellml:units="dimensionless">0.05</cn>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <cn cellml:units="dimensionless">0.55</cn>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <divide/>
+                  <ci>cass</ci>
+                  <cn cellml:units="dimensionless">0.002</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <cn cellml:units="dimensionless">0.15</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>fss</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">0.7</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">17.12</cn>
+                  </apply>
+                  <cn cellml:units="dimensionless">7.0</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <cn cellml:units="dimensionless">0.3</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ibarca</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>pca</ci>
+                  <cn cellml:units="dimensionless">4.0</cn>
+                </apply>
+                <apply>
+                  <minus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">15.0</cn>
+                </apply>
+              </apply>
+              <ci>F</ci>
+            </apply>
+            <ci>frt</ci>
+          </apply>
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>gacao</ci>
+                  <ci>cass</ci>
+                </apply>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">2.0</cn>
+                      <apply>
+                        <minus/>
+                        <ci>V</ci>
+                        <cn cellml:units="dimensionless">15.0</cn>
+                      </apply>
+                    </apply>
+                    <ci>frt</ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci>gacao</ci>
+                <ci>ca_o</ci>
+              </apply>
+            </apply>
+            <apply>
+              <minus/>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <cn cellml:units="dimensionless">2.0</cn>
+                    <apply>
+                      <minus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">15.0</cn>
+                    </apply>
+                  </apply>
+                  <ci>frt</ci>
+                </apply>
+              </apply>
+              <cn cellml:units="dimensionless">1.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>taud</ci>
+        <apply>
+          <plus/>
+          <cn cellml:units="dimensionless">0.59</cn>
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">0.8</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <cn cellml:units="dimensionless">0.052</cn>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">13.0</cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <cn cellml:units="dimensionless">0.132</cn>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">13.0</cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>tauf</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">0.2411</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">0.045</cn>
+                      <apply>
+                        <minus/>
+                        <ci>V</ci>
+                        <cn cellml:units="dimensionless">9.6914</cn>
+                      </apply>
+                    </apply>
+                    <cn cellml:units="dimensionless">2.0</cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <cn cellml:units="dimensionless">0.0529</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>tauf2</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">0.0423</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">0.059</cn>
+                      <apply>
+                        <minus/>
+                        <ci>V</ci>
+                        <cn cellml:units="dimensionless">18.5726</cn>
+                      </apply>
+                    </apply>
+                    <cn cellml:units="dimensionless">2.0</cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <cn cellml:units="dimensionless">0.0054</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>taufca</ci>
+        <apply>
+          <plus/>
+          <ci>Delta</ci>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">1.5</cn>
+            <apply>
+              <plus/>
+              <apply>
+                <divide/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <plus/>
+                  <cn cellml:units="dimensionless">1.0</cn>
+                  <apply>
+                    <divide/>
+                    <ci>cass</ci>
+                    <cn cellml:units="dimensionless">0.002</cn>
+                  </apply>
+                </apply>
+              </apply>
+              <cn cellml:units="dimensionless">0.5</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>taufca2</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">300.0</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <minus/>
+                      <ci>ICaL</ci>
+                    </apply>
+                    <cn cellml:units="dimensionless">0.175</cn>
+                  </apply>
+                  <cn cellml:units="dimensionless">0.04</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <cn cellml:units="dimensionless">125.0</cn>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="iclb">
+    <variable name="ECl" units="dimensionless" public_interface="in"/>
+    <variable name="GClb" units="dimensionless" initial_value="0.000225"/>
+    <variable name="IClb" units="mV" public_interface="out"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>IClb</ci>
+        <apply>
+          <times/>
+          <ci>GClb</ci>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>ECl</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ik1">
+    <variable name="EK" units="dimensionless" public_interface="in"/>
+    <variable name="GK1" units="dimensionless"/>
+    <variable name="GK1max" units="dimensionless" initial_value="0.5" cmeta:id="GK1max"/>
+    <variable name="IK1" units="mV" public_interface="out" cmeta:id="IK1"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="ak1" units="dimensionless"/>
+    <variable name="bk1" units="dimensionless"/>
+    <variable name="gK1" units="dimensionless"/>
+    <variable name="k_o" units="dimensionless" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>GK1</ci>
+        <apply>
+          <times/>
+          <ci>GK1max</ci>
+          <apply>
+            <root/>
+            <apply>
+              <divide/>
+              <ci>k_o</ci>
+              <cn cellml:units="dimensionless">5.4</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>IK1</ci>
+        <apply>
+          <times/>
+          <ci>gK1</ci>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>EK</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ak1</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.02</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.2385</cn>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <ci>EK</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">59.215</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bk1</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">0.49124</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <cn cellml:units="dimensionless">0.08032</cn>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <minus/>
+                      <ci>V</ci>
+                      <ci>EK</ci>
+                    </apply>
+                    <cn cellml:units="dimensionless">5.476</cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.06175</cn>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <ci>EK</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">594.31</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <cn cellml:units="dimensionless">0.5143</cn>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <ci>EK</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">4.753</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>gK1</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>GK1</ci>
+            <ci>ak1</ci>
+          </apply>
+          <apply>
+            <plus/>
+            <ci>ak1</ci>
+            <ci>bk1</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ikp">
+    <variable name="EK" units="dimensionless" public_interface="in"/>
+    <variable name="GKpmax" units="dimensionless" initial_value="0.00276"/>
+    <variable name="IKp" units="mV" public_interface="out"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>IKp</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>GKpmax</ci>
+            <apply>
+              <minus/>
+              <ci>V</ci>
+              <ci>EK</ci>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <cn cellml:units="dimensionless">7.488</cn>
+                  <ci>V</ci>
+                </apply>
+                <cn cellml:units="dimensionless">5.98</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ikr">
+    <variable name="EK" units="dimensionless" public_interface="in"/>
+    <variable name="GKrmax" units="dimensionless" initial_value="0.0138542" cmeta:id="GKrmax"/>
+    <variable name="IKr" units="mV" public_interface="out" cmeta:id="IKr"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="gkr" units="dimensionless"/>
+    <variable name="k_o" units="dimensionless" public_interface="in"/>
+    <variable name="r" units="dimensionless"/>
+    <variable name="tauxr" units="per_mV"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <variable name="xr" units="dimensionless" initial_value="6.48114644456100009e-06"/>
+    <variable name="xrss" units="dimensionless"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>IKr</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <ci>gkr</ci>
+              <ci>xr</ci>
+            </apply>
+            <ci>r</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>EK</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>gkr</ci>
+        <apply>
+          <times/>
+          <ci>GKrmax</ci>
+          <apply>
+            <root/>
+            <apply>
+              <divide/>
+              <ci>k_o</ci>
+              <cn cellml:units="dimensionless">5.4</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>r</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">10.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">15.4</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>tauxr</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.0006</cn>
+                <apply>
+                  <minus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">1.7384</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">0.136</cn>
+                    </apply>
+                    <apply>
+                      <minus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">1.7384</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.0003</cn>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">38.3608</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <cn cellml:units="dimensionless">0.1522</cn>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">38.3608</cn>
+                    </apply>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">1.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>xr</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>xrss</ci>
+            <ci>xr</ci>
+          </apply>
+          <ci>tauxr</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>xrss</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">10.085</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">4.25</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="iks">
+    <variable name="EKs" units="dimensionless" public_interface="in"/>
+    <variable name="GKsmax" units="dimensionless" initial_value="0.0248975" cmeta:id="GKsmax"/>
+    <variable name="IKs" units="mV" public_interface="out" cmeta:id="IKs"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="ca_i" units="dimensionless" public_interface="in"/>
+    <variable name="gks" units="dimensionless"/>
+    <variable name="prnak" units="dimensionless" public_interface="out" initial_value="0.01833"/>
+    <variable name="tauxs" units="per_mV"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <variable name="xs" units="dimensionless" initial_value="1.98199708397300001e-02"/>
+    <variable name="xs2" units="dimensionless" initial_value="1.98275178295399986e-02"/>
+    <variable name="xss" units="dimensionless"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>IKs</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <ci>gks</ci>
+              <ci>xs</ci>
+            </apply>
+            <ci>xs2</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>EKs</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>gks</ci>
+        <apply>
+          <times/>
+          <ci>GKsmax</ci>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <divide/>
+              <cn cellml:units="dimensionless">0.6</cn>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <power/>
+                  <apply>
+                    <divide/>
+                    <cn type="e-notation" cellml:units="dimensionless">3.8<sep/>-5</cn>
+                    <ci>ca_i</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">1.4</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>tauxs</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn type="e-notation" cellml:units="dimensionless">7.61<sep/>-5</cn>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">44.6</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">9.97</cn>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">44.6</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.00036</cn>
+                <apply>
+                  <minus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">0.55</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <cn cellml:units="dimensionless">0.128</cn>
+                    <apply>
+                      <minus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">0.55</cn>
+                    </apply>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">1.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>xs</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>xss</ci>
+            <ci>xs</ci>
+          </apply>
+          <ci>tauxs</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>xs2</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <ci>xss</ci>
+              <ci>xs2</ci>
+            </apply>
+            <ci>tauxs</ci>
+          </apply>
+          <cn cellml:units="dimensionless">2.0</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>xss</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">10.5</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">24.7</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ina">
+    <variable name="ENa" units="dimensionless" public_interface="in"/>
+    <variable name="GNa" units="dimensionless" initial_value="8.25" cmeta:id="GNa"/>
+    <variable name="H" units="dimensionless" initial_value="9.87541587317499969e-01"/>
+    <variable name="INa" units="mV" public_interface="out" cmeta:id="INa"/>
+    <variable name="J" units="dimensionless" initial_value="9.92057719235100000e-01"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="a" units="dimensionless"/>
+    <variable name="ah" units="dimensionless"/>
+    <variable name="aj" units="mV"/>
+    <variable name="am" units="mV"/>
+    <variable name="bh" units="dimensionless"/>
+    <variable name="bj" units="dimensionless"/>
+    <variable name="bm" units="dimensionless"/>
+    <variable name="m" units="dimensionless" initial_value="1.33846703124000004e-03"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>H</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>ah</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>H</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>bh</ci>
+            <ci>H</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>INa</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <ci>GNa</ci>
+                    <ci>m</ci>
+                  </apply>
+                  <ci>m</ci>
+                </apply>
+                <ci>m</ci>
+              </apply>
+              <ci>H</ci>
+            </apply>
+            <ci>J</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>ENa</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>J</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>aj</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>J</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>bj</ci>
+            <ci>J</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>a</ci>
+        <apply>
+          <minus/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <divide/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <exp/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">40.0</cn>
+                    </apply>
+                  </apply>
+                  <cn cellml:units="dimensionless">0.024</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ah</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <ci>a</ci>
+            <cn cellml:units="dimensionless">0.135</cn>
+          </apply>
+          <apply>
+            <exp/>
+            <apply>
+              <divide/>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">80.0</cn>
+                <ci>V</ci>
+              </apply>
+              <apply>
+                <minus/>
+                <cn cellml:units="dimensionless">6.8</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>aj</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <ci>a</ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <minus/>
+                    <cn cellml:units="dimensionless">127140.0</cn>
+                  </apply>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">0.2444</cn>
+                      <ci>V</ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn type="e-notation" cellml:units="dimensionless">3.474<sep/>-5</cn>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <minus/>
+                        <cn cellml:units="dimensionless">0.04391</cn>
+                      </apply>
+                      <ci>V</ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <ci>V</ci>
+              <cn cellml:units="dimensionless">37.78</cn>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.311</cn>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">79.23</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>am</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.32</cn>
+            <apply>
+              <plus/>
+              <ci>V</ci>
+              <cn cellml:units="dimensionless">47.13</cn>
+            </apply>
+          </apply>
+          <apply>
+            <minus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <cn cellml:units="dimensionless">0.1</cn>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">47.13</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bh</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>a</ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">0.13</cn>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">10.66</cn>
+                    </apply>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">11.1</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>a</ci>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">3.56</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <cn cellml:units="dimensionless">0.079</cn>
+                    <ci>V</ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">310000.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <cn cellml:units="dimensionless">0.35</cn>
+                    <ci>V</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bj</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>a</ci>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.3</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn type="e-notation" cellml:units="dimensionless">2.535<sep/>-7</cn>
+                    </apply>
+                    <ci>V</ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">0.1</cn>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">32.0</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>a</ci>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.1212</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">0.01052</cn>
+                    </apply>
+                    <ci>V</ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn cellml:units="dimensionless">0.1378</cn>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci>V</ci>
+                      <cn cellml:units="dimensionless">40.14</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bm</ci>
+        <apply>
+          <times/>
+          <cn cellml:units="dimensionless">0.08</cn>
+          <apply>
+            <exp/>
+            <apply>
+              <divide/>
+              <apply>
+                <minus/>
+                <ci>V</ci>
+              </apply>
+              <cn cellml:units="dimensionless">11.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>m</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>am</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>m</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>bm</ci>
+            <ci>m</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="inaca">
+    <variable name="INaCa" units="dimensionless" public_interface="out"/>
+    <variable name="KmCa" units="dimensionless" initial_value="0.000125"/>
+    <variable name="KmCai" units="dimensionless" initial_value="0.0036"/>
+    <variable name="KmCao" units="dimensionless" initial_value="1.3"/>
+    <variable name="KmNai" units="dimensionless" initial_value="12.3"/>
+    <variable name="KmNao" units="dimensionless" initial_value="87.5"/>
+    <variable name="NCXmax" units="dimensionless" initial_value="4.5"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="allo" units="dimensionless"/>
+    <variable name="ca_i" units="dimensionless" public_interface="in"/>
+    <variable name="ca_o" units="dimensionless" public_interface="in"/>
+    <variable name="cai" units="dimensionless"/>
+    <variable name="denom1" units="dimensionless"/>
+    <variable name="denom2" units="dimensionless"/>
+    <variable name="denom3" units="dimensionless"/>
+    <variable name="eta" units="dimensionless" initial_value="0.35"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="ksat" units="dimensionless" initial_value="0.27"/>
+    <variable name="na_i" units="dimensionless" public_interface="in"/>
+    <variable name="na_o" units="dimensionless" public_interface="in"/>
+    <variable name="num" units="dimensionless"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>INaCa</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>allo</ci>
+            <ci>num</ci>
+          </apply>
+          <apply>
+            <times/>
+            <ci>denom1</ci>
+            <apply>
+              <plus/>
+              <ci>denom2</ci>
+              <ci>denom3</ci>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>allo</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <power/>
+              <apply>
+                <divide/>
+                <ci>KmCa</ci>
+                <ci>cai</ci>
+              </apply>
+              <cn cellml:units="dimensionless">2.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>cai</ci>
+        <apply>
+          <times/>
+          <cn cellml:units="dimensionless">1.5</cn>
+          <ci>ca_i</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>denom1</ci>
+        <apply>
+          <plus/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <times/>
+            <ci>ksat</ci>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <minus/>
+                    <ci>eta</ci>
+                    <cn cellml:units="dimensionless">1.0</cn>
+                  </apply>
+                  <ci>V</ci>
+                </apply>
+                <ci>frt</ci>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>denom2</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <ci>KmCao</ci>
+              <apply>
+                <power/>
+                <ci>na_i</ci>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <power/>
+                <ci>KmNao</ci>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+              <ci>cai</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <power/>
+                <ci>KmNai</ci>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+              <ci>ca_o</ci>
+            </apply>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <divide/>
+                <ci>cai</ci>
+                <ci>KmCai</ci>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>denom3</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <ci>KmCai</ci>
+                <apply>
+                  <power/>
+                  <ci>na_o</ci>
+                  <cn cellml:units="dimensionless">3.0</cn>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <power/>
+                  <apply>
+                    <divide/>
+                    <ci>na_i</ci>
+                    <ci>KmNai</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">3.0</cn>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <power/>
+                <ci>na_i</ci>
+                <cn cellml:units="dimensionless">3.0</cn>
+              </apply>
+              <ci>ca_o</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <apply>
+              <power/>
+              <ci>na_o</ci>
+              <cn cellml:units="dimensionless">3.0</cn>
+            </apply>
+            <ci>cai</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>num</ci>
+        <apply>
+          <times/>
+          <ci>NCXmax</ci>
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <power/>
+                  <ci>na_i</ci>
+                  <cn cellml:units="dimensionless">3.0</cn>
+                </apply>
+                <ci>ca_o</ci>
+              </apply>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <ci>eta</ci>
+                    <ci>V</ci>
+                  </apply>
+                  <ci>frt</ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <power/>
+                  <ci>na_o</ci>
+                  <cn cellml:units="dimensionless">3.0</cn>
+                </apply>
+                <ci>cai</ci>
+              </apply>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <ci>eta</ci>
+                      <cn cellml:units="dimensionless">1.0</cn>
+                    </apply>
+                    <ci>V</ci>
+                  </apply>
+                  <ci>frt</ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="inak">
+    <variable name="INaK" units="dimensionless" public_interface="out"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="fnak" units="dimensionless"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="ibarnak" units="dimensionless" initial_value="0.61875"/>
+    <variable name="k_o" units="dimensionless" public_interface="in"/>
+    <variable name="kmko" units="dimensionless" initial_value="1.5"/>
+    <variable name="kmnai" units="dimensionless" initial_value="10.0"/>
+    <variable name="na_i" units="dimensionless" public_interface="in"/>
+    <variable name="na_o" units="dimensionless" public_interface="in"/>
+    <variable name="sigma" units="dimensionless"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>INaK</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <ci>ibarnak</ci>
+              <ci>fnak</ci>
+            </apply>
+            <apply>
+              <divide/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <plus/>
+                <cn cellml:units="dimensionless">1.0</cn>
+                <apply>
+                  <power/>
+                  <apply>
+                    <divide/>
+                    <ci>kmnai</ci>
+                    <ci>na_i</ci>
+                  </apply>
+                  <cn cellml:units="dimensionless">2.0</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <divide/>
+            <ci>k_o</ci>
+            <apply>
+              <plus/>
+              <ci>k_o</ci>
+              <ci>kmko</ci>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>fnak</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.1245</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <minus/>
+                        <cn cellml:units="dimensionless">0.1</cn>
+                      </apply>
+                      <ci>V</ci>
+                    </apply>
+                    <ci>frt</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">0.0365</cn>
+                <ci>sigma</ci>
+              </apply>
+              <apply>
+                <exp/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                  </apply>
+                  <ci>frt</ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>sigma</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <ci>na_o</ci>
+                <cn cellml:units="dimensionless">67.3</cn>
+              </apply>
+            </apply>
+            <cn cellml:units="dimensionless">1.0</cn>
+          </apply>
+          <cn cellml:units="dimensionless">7.0</cn>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="inal">
+    <variable name="ENa" units="dimensionless" public_interface="in"/>
+    <variable name="GNaL" units="dimensionless" initial_value="0.0065" cmeta:id="GNaL"/>
+    <variable name="INaL" units="mV" public_interface="out" cmeta:id="INaL"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="amL" units="mV"/>
+    <variable name="bmL" units="dimensionless"/>
+    <variable name="hL" units="dimensionless" initial_value="2.63234323158499983e-01"/>
+    <variable name="hLss" units="dimensionless"/>
+    <variable name="mL" units="dimensionless" initial_value="1.33846703126999991e-03"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>INaL</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>GNaL</ci>
+                  <ci>mL</ci>
+                </apply>
+                <ci>mL</ci>
+              </apply>
+              <ci>mL</ci>
+            </apply>
+            <ci>hL</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>ENa</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>amL</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.32</cn>
+            <apply>
+              <plus/>
+              <ci>V</ci>
+              <cn cellml:units="dimensionless">47.13</cn>
+            </apply>
+          </apply>
+          <apply>
+            <minus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <cn cellml:units="dimensionless">0.1</cn>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">47.13</cn>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>bmL</ci>
+        <apply>
+          <times/>
+          <cn cellml:units="dimensionless">0.08</cn>
+          <apply>
+            <exp/>
+            <apply>
+              <divide/>
+              <apply>
+                <minus/>
+                <ci>V</ci>
+              </apply>
+              <cn cellml:units="dimensionless">11.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>hL</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>hLss</ci>
+            <ci>hL</ci>
+          </apply>
+          <cn cellml:units="dimensionless">600.0</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>hLss</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">91.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">6.1</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>mL</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>amL</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>mL</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>bmL</ci>
+            <ci>mL</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="irel">
+    <variable name="Cactive" units="dimensionless" public_interface="in"/>
+    <variable name="CamRel_Kd" units="dimensionless" initial_value="0.28"/>
+    <variable name="ICaL" units="dimensionless" public_interface="in"/>
+    <variable name="Irel" units="dimensionless" public_interface="out" initial_value="6.92908030218799971e-19"/>
+    <variable name="Irelss" units="dimensionless"/>
+    <variable name="K_Relss" units="dimensionless" initial_value="1.0"/>
+    <variable name="alpha_Rel" units="dimensionless"/>
+    <variable name="beta_0" units="dimensionless" initial_value="4.75"/>
+    <variable name="betatau" units="dimensionless"/>
+    <variable name="deltaBetacamk" units="dimensionless"/>
+    <variable name="deltaBetacamk_0" units="dimensionless" initial_value="1.0"/>
+    <variable name="jsr" units="dimensionless" public_interface="in"/>
+    <variable name="kappa" units="dimensionless" initial_value="0.1125"/>
+    <variable name="tau_Irel" units="dimensionless"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>Irel</ci>
+        </apply>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>Irelss</ci>
+              <ci>Irel</ci>
+            </apply>
+          </apply>
+          <ci>tau_Irel</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>Irelss</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>ICaL</ci>
+            <ci>alpha_Rel</ci>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <power/>
+              <apply>
+                <divide/>
+                <ci>K_Relss</ci>
+                <ci>jsr</ci>
+              </apply>
+              <cn cellml:units="dimensionless">8.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>alpha_Rel</ci>
+        <apply>
+          <times/>
+          <ci>betatau</ci>
+          <ci>kappa</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>betatau</ci>
+        <apply>
+          <times/>
+          <ci>beta_0</ci>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <ci>deltaBetacamk</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>deltaBetacamk</ci>
+        <apply>
+          <divide/>
+          <ci>deltaBetacamk_0</ci>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <power/>
+              <apply>
+                <divide/>
+                <ci>CamRel_Kd</ci>
+                <ci>Cactive</ci>
+              </apply>
+              <cn cellml:units="dimensionless">10.0</cn>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>tau_Irel</ci>
+        <apply>
+          <divide/>
+          <ci>betatau</ci>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <divide/>
+              <cn cellml:units="dimensionless">0.0123</cn>
+              <ci>jsr</ci>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ito">
+    <variable name="EK" units="dimensionless" public_interface="in"/>
+    <variable name="Ito" units="mV" public_interface="out" cmeta:id="Ito"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="ay" units="dimensionless"/>
+    <variable name="ay2" units="dimensionless"/>
+    <variable name="ay3" units="dimensionless"/>
+    <variable name="by" units="dimensionless"/>
+    <variable name="by2" units="dimensionless"/>
+    <variable name="by3" units="dimensionless"/>
+    <variable name="gitodv" units="dimensionless" initial_value="0.19" cmeta:id="gitodv"/>
+    <variable name="rv" units="dimensionless"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <variable name="ydv" units="dimensionless" initial_value="1.39030116893399999e-02"/>
+    <variable name="ydv2" units="dimensionless" initial_value="9.99965284055900017e-01"/>
+    <variable name="zdv" units="dimensionless" initial_value="8.28566301404500050e-01"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>Ito</ci>
+        <apply>
+          <times/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>gitodv</ci>
+                  <apply>
+                    <power/>
+                    <ci>ydv</ci>
+                    <cn cellml:units="dimensionless">3.0</cn>
+                  </apply>
+                </apply>
+                <ci>ydv2</ci>
+              </apply>
+              <ci>zdv</ci>
+            </apply>
+            <ci>rv</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <ci>V</ci>
+            <ci>EK</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ay</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">25.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">40.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">25.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">40.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">25.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ay2</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">0.03</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">60.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ay3</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">0.00225</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">60.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>by</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">25.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">90.0</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">25.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <plus/>
+                    <ci>V</ci>
+                    <cn cellml:units="dimensionless">90.0</cn>
+                  </apply>
+                </apply>
+                <cn cellml:units="dimensionless">25.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>by2</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.2</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">25.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">25.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>by3</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.1</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">25.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <divide/>
+                <apply>
+                  <plus/>
+                  <ci>V</ci>
+                  <cn cellml:units="dimensionless">25.0</cn>
+                </apply>
+                <cn cellml:units="dimensionless">5.0</cn>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>rv</ci>
+        <apply>
+          <exp/>
+          <apply>
+            <divide/>
+            <ci>V</ci>
+            <cn cellml:units="dimensionless">300.0</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>ydv</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>ay</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>ydv</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>by</ci>
+            <ci>ydv</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>ydv2</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>ay2</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>ydv2</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>by2</ci>
+            <ci>ydv2</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>zdv</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <times/>
+            <ci>ay3</ci>
+            <apply>
+              <minus/>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <ci>zdv</ci>
+            </apply>
+          </apply>
+          <apply>
+            <times/>
+            <ci>by3</ci>
+            <ci>zdv</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="ito2">
+    <variable name="AA" units="dimensionless" initial_value="7.17418053012399966e-04"/>
+    <variable name="AAss" units="dimensionless"/>
+    <variable name="CL_i" units="dimensionless" public_interface="in"/>
+    <variable name="Clo" units="dimensionless" public_interface="in"/>
+    <variable name="F" units="dimensionless" public_interface="in"/>
+    <variable name="Ito2" units="dimensionless" public_interface="out"/>
+    <variable name="Ito2_max" units="mV"/>
+    <variable name="Kmto2" units="dimensionless" initial_value="0.1502"/>
+    <variable name="PCl" units="dimensionless" initial_value="4e-07"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="cass" units="dimensionless" public_interface="in"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>AA</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <ci>AAss</ci>
+          <ci>AA</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>AAss</ci>
+        <apply>
+          <divide/>
+          <cn cellml:units="dimensionless">1.0</cn>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <divide/>
+              <ci>Kmto2</ci>
+              <ci>cass</ci>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>Ito2</ci>
+        <apply>
+          <times/>
+          <ci>Ito2_max</ci>
+          <ci>AA</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>Ito2_max</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>PCl</ci>
+                  <ci>V</ci>
+                </apply>
+                <ci>F</ci>
+              </apply>
+              <ci>frt</ci>
+            </apply>
+            <apply>
+              <minus/>
+              <ci>CL_i</ci>
+              <apply>
+                <times/>
+                <ci>Clo</ci>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <ci>V</ci>
+                    <ci>frt</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <minus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <ci>V</ci>
+                <ci>frt</ci>
+              </apply>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="membrane">
+    <variable name="In" units="A_per_F" public_interface="in"/>
+    <variable name="V" units="mV" public_interface="out" initial_value="-8.58621552186099990e+01" cmeta:id="V"/>
+    <variable name="caiont" units="dimensionless" public_interface="in"/>
+    <variable name="clont_v" units="dimensionless" public_interface="in"/>
+    <variable name="kiont_v" units="dimensionless" public_interface="in"/>
+    <variable name="naiont" units="dimensionless" public_interface="in"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <apply>
+          <diff/>
+          <bvar>
+            <ci>time</ci>
+          </bvar>
+          <ci>V</ci>
+        </apply>
+        <apply>
+          <minus/>
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <plus/>
+                  <ci>naiont</ci>
+                  <ci>kiont_v</ci>
+                </apply>
+                <ci>caiont</ci>
+              </apply>
+              <ci>clont_v</ci>
+            </apply>
+            <ci>In</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="potassium">
+    <variable name="IK1" units="mV" public_interface="in"/>
+    <variable name="IKp" units="mV" public_interface="in"/>
+    <variable name="IKr" units="mV" public_interface="in"/>
+    <variable name="IKs" units="mV" public_interface="in"/>
+    <variable name="INaK" units="dimensionless" public_interface="in"/>
+    <variable name="In" units="A_per_F" public_interface="in"/>
+    <variable name="Ito" units="mV" public_interface="in"/>
+    <variable name="kiont" units="A_per_F" public_interface="out"/>
+    <variable name="kiont_v" units="dimensionless" public_interface="out"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>kiont</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <plus/>
+                    <ci>IKr</ci>
+                    <ci>IKs</ci>
+                  </apply>
+                  <ci>IK1</ci>
+                </apply>
+                <ci>IKp</ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">2.0</cn>
+                <ci>INaK</ci>
+              </apply>
+            </apply>
+            <ci>Ito</ci>
+          </apply>
+          <apply>
+            <times/>
+            <cn cellml:units="dimensionless">0.5</cn>
+            <ci>In</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>kiont_v</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <plus/>
+                  <ci>IKr</ci>
+                  <ci>IKs</ci>
+                </apply>
+                <ci>IK1</ci>
+              </apply>
+              <ci>IKp</ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">2.0</cn>
+              <ci>INaK</ci>
+            </apply>
+          </apply>
+          <ci>Ito</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="rev">
+    <variable name="CL_i" units="dimensionless" public_interface="in"/>
+    <variable name="Clo" units="dimensionless" public_interface="in"/>
+    <variable name="ECl" units="dimensionless" public_interface="out"/>
+    <variable name="EK" units="dimensionless" public_interface="out"/>
+    <variable name="EKs" units="dimensionless" public_interface="out"/>
+    <variable name="ENa" units="dimensionless" public_interface="out"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="k_i" units="dimensionless" public_interface="in"/>
+    <variable name="k_o" units="dimensionless" public_interface="in"/>
+    <variable name="na_i" units="dimensionless" public_interface="in"/>
+    <variable name="na_o" units="dimensionless" public_interface="in"/>
+    <variable name="prnak" units="dimensionless" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>ECl</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <apply>
+              <ln/>
+              <apply>
+                <divide/>
+                <ci>Clo</ci>
+                <ci>CL_i</ci>
+              </apply>
+            </apply>
+          </apply>
+          <ci>frt</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>EK</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <ln/>
+            <apply>
+              <divide/>
+              <ci>k_o</ci>
+              <ci>k_i</ci>
+            </apply>
+          </apply>
+          <ci>frt</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>EKs</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <ln/>
+            <apply>
+              <divide/>
+              <apply>
+                <plus/>
+                <ci>k_o</ci>
+                <apply>
+                  <times/>
+                  <ci>prnak</ci>
+                  <ci>na_o</ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <ci>k_i</ci>
+                <apply>
+                  <times/>
+                  <ci>prnak</ci>
+                  <ci>na_i</ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+          <ci>frt</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ENa</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <ln/>
+            <apply>
+              <divide/>
+              <ci>na_o</ci>
+              <ci>na_i</ci>
+            </apply>
+          </apply>
+          <ci>frt</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="serca">
+    <variable name="Cactive" units="dimensionless" public_interface="in"/>
+    <variable name="F" units="dimensionless" public_interface="in"/>
+    <variable name="ICab" units="mV" public_interface="out"/>
+    <variable name="IpCa" units="dimensionless" public_interface="out"/>
+    <variable name="KmCaMK" units="dimensionless" initial_value="0.15"/>
+    <variable name="Kmup" units="dimensionless" initial_value="0.00092"/>
+    <variable name="V" units="mV" public_interface="in"/>
+    <variable name="ca_i" units="dimensionless" public_interface="in"/>
+    <variable name="ca_o" units="dimensionless" public_interface="in"/>
+    <variable name="cass" units="dimensionless" public_interface="in"/>
+    <variable name="dJup" units="dimensionless"/>
+    <variable name="dJupmax" units="dimensionless"/>
+    <variable name="dKmPLB" units="dimensionless"/>
+    <variable name="dKmPLBmax" units="dimensionless" initial_value="0.00017"/>
+    <variable name="frt" units="dimensionless" public_interface="in"/>
+    <variable name="gacao" units="dimensionless" public_interface="in"/>
+    <variable name="gcab" units="dimensionless" initial_value="1.99508400000000011e-07"/>
+    <variable name="ibarpca" units="dimensionless" initial_value="0.0575"/>
+    <variable name="idiff" units="dimensionless" public_interface="out"/>
+    <variable name="ileak" units="dimensionless" public_interface="out"/>
+    <variable name="itr" units="dimensionless" public_interface="out"/>
+    <variable name="iup" units="dimensionless" public_interface="out"/>
+    <variable name="iupmax" units="dimensionless" initial_value="0.004375"/>
+    <variable name="jsr" units="dimensionless" public_interface="in"/>
+    <variable name="kmpca" units="dimensionless" initial_value="0.0005"/>
+    <variable name="nsr" units="dimensionless" public_interface="in"/>
+    <variable name="nsrmax" units="dimensionless" initial_value="15.0"/>
+    <variable name="taudiff" units="dimensionless" initial_value="0.2"/>
+    <variable name="tautr" units="dimensionless" initial_value="120.0"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>ICab</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <ci>gcab</ci>
+                    <cn cellml:units="dimensionless">4.0</cn>
+                  </apply>
+                  <ci>V</ci>
+                </apply>
+                <ci>F</ci>
+              </apply>
+              <ci>frt</ci>
+            </apply>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci>ca_i</ci>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <times/>
+                      <cn cellml:units="dimensionless">2.0</cn>
+                      <ci>V</ci>
+                    </apply>
+                    <ci>frt</ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci>gacao</ci>
+                <ci>ca_o</ci>
+              </apply>
+            </apply>
+          </apply>
+          <apply>
+            <minus/>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <cn cellml:units="dimensionless">2.0</cn>
+                  <ci>V</ci>
+                </apply>
+                <ci>frt</ci>
+              </apply>
+            </apply>
+            <cn cellml:units="dimensionless">1.0</cn>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>IpCa</ci>
+        <apply>
+          <divide/>
+          <ci>ibarpca</ci>
+          <apply>
+            <plus/>
+            <cn cellml:units="dimensionless">1.0</cn>
+            <apply>
+              <divide/>
+              <ci>kmpca</ci>
+              <ci>ca_i</ci>
+            </apply>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dJup</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>dJupmax</ci>
+            <ci>Cactive</ci>
+          </apply>
+          <apply>
+            <plus/>
+            <ci>KmCaMK</ci>
+            <ci>Cactive</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dJupmax</ci>
+        <apply>
+          <times/>
+          <cn cellml:units="dimensionless">0.75</cn>
+          <cn cellml:units="dimensionless">1.2</cn>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>dKmPLB</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <ci>dKmPLBmax</ci>
+            <ci>Cactive</ci>
+          </apply>
+          <apply>
+            <plus/>
+            <ci>KmCaMK</ci>
+            <ci>Cactive</ci>
+          </apply>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>idiff</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>cass</ci>
+            <ci>ca_i</ci>
+          </apply>
+          <ci>taudiff</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>ileak</ci>
+        <apply>
+          <times/>
+          <apply>
+            <divide/>
+            <ci>iupmax</ci>
+            <ci>nsrmax</ci>
+          </apply>
+          <ci>nsr</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>itr</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <minus/>
+            <ci>nsr</ci>
+            <ci>jsr</ci>
+          </apply>
+          <ci>tautr</ci>
+        </apply>
+      </apply>
+      <apply>
+        <eq/>
+        <ci>iup</ci>
+        <apply>
+          <divide/>
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci>dJup</ci>
+                <cn cellml:units="dimensionless">1.0</cn>
+              </apply>
+              <ci>iupmax</ci>
+            </apply>
+            <ci>ca_i</ci>
+          </apply>
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>ca_i</ci>
+              <ci>Kmup</ci>
+            </apply>
+            <ci>dKmPLB</ci>
+          </apply>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="sodium">
+    <variable name="INa" units="mV" public_interface="in"/>
+    <variable name="INaCa" units="dimensionless" public_interface="in"/>
+    <variable name="INaK" units="dimensionless" public_interface="in"/>
+    <variable name="INaL" units="mV" public_interface="in"/>
+    <variable name="naiont" units="dimensionless" public_interface="out"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>naiont</ci>
+        <apply>
+          <plus/>
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <ci>INa</ci>
+              <apply>
+                <times/>
+                <cn cellml:units="dimensionless">3.0</cn>
+                <ci>INaCa</ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <cn cellml:units="dimensionless">3.0</cn>
+              <ci>INaK</ci>
+            </apply>
+          </apply>
+          <ci>INaL</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <component name="stimulus">
+    <variable name="In" units="A_per_F" public_interface="out" cmeta:id="In"/>
+    <variable name="Is" units="A_per_F" initial_value="-80.0" cmeta:id="Is"/>
+    <variable name="duration" units="ms" initial_value="1.0" cmeta:id="duration"/>
+    <variable name="offset" units="ms" initial_value="0.0" cmeta:id="offset"/>
+    <variable name="period" units="ms" initial_value="1000.0" cmeta:id="period"/>
+    <variable name="time" units="ms" public_interface="in"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply>
+        <eq/>
+        <ci>In</ci>
+        <apply>
+          <times/>
+          <piecewise>
+            <piece>
+              <cn cellml:units="dimensionless">1.0</cn>
+              <apply>
+                <lt/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>time</ci>
+                    <ci>offset</ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci>period</ci>
+                    <apply>
+                      <floor/>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <minus/>
+                          <ci>time</ci>
+                          <ci>offset</ci>
+                        </apply>
+                        <ci>period</ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <ci>duration</ci>
+              </apply>
+            </piece>
+            <otherwise>
+              <cn cellml:units="dimensionless">0.0</cn>
+            </otherwise>
+          </piecewise>
+          <ci>Is</ci>
+        </apply>
+      </apply>
+    </math>
+  </component>
+  <connection>
+    <map_components component_1="buffers" component_2="camk"/>
+    <map_variables variable_1="cass" variable_2="cass"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="conc"/>
+    <map_variables variable_1="ca_T" variable_2="ca_T"/>
+    <map_variables variable_1="cass_T" variable_2="cass_T"/>
+    <map_variables variable_1="jsr_T" variable_2="jsr_T"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="ical"/>
+    <map_variables variable_1="cass" variable_2="cass"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="iks"/>
+    <map_variables variable_1="ca_i" variable_2="ca_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="inaca"/>
+    <map_variables variable_1="ca_i" variable_2="ca_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="irel"/>
+    <map_variables variable_1="jsr" variable_2="jsr"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="ito2"/>
+    <map_variables variable_1="cass" variable_2="cass"/>
+  </connection>
+  <connection>
+    <map_components component_1="buffers" component_2="serca"/>
+    <map_variables variable_1="ca_i" variable_2="ca_i"/>
+    <map_variables variable_1="cass" variable_2="cass"/>
+    <map_variables variable_1="jsr" variable_2="jsr"/>
+  </connection>
+  <connection>
+    <map_components component_1="calcium" component_2="ical"/>
+    <map_variables variable_1="ICaL" variable_2="ICaL"/>
+  </connection>
+  <connection>
+    <map_components component_1="calcium" component_2="inaca"/>
+    <map_variables variable_1="INaCa" variable_2="INaCa"/>
+  </connection>
+  <connection>
+    <map_components component_1="calcium" component_2="membrane"/>
+    <map_variables variable_1="caiont" variable_2="caiont"/>
+  </connection>
+  <connection>
+    <map_components component_1="calcium" component_2="serca"/>
+    <map_variables variable_1="ICab" variable_2="ICab"/>
+    <map_variables variable_1="IpCa" variable_2="IpCa"/>
+  </connection>
+  <connection>
+    <map_components component_1="camk" component_2="engine"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="camk" component_2="ical"/>
+    <map_variables variable_1="Cactive" variable_2="Cactive"/>
+  </connection>
+  <connection>
+    <map_components component_1="camk" component_2="irel"/>
+    <map_variables variable_1="Cactive" variable_2="Cactive"/>
+  </connection>
+  <connection>
+    <map_components component_1="camk" component_2="serca"/>
+    <map_variables variable_1="Cactive" variable_2="Cactive"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="conc"/>
+    <map_variables variable_1="AF" variable_2="AF"/>
+    <map_variables variable_1="vjsr" variable_2="vjsr"/>
+    <map_variables variable_1="vmyo" variable_2="vmyo"/>
+    <map_variables variable_1="vnsr" variable_2="vnsr"/>
+    <map_variables variable_1="vss" variable_2="vss"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="ical"/>
+    <map_variables variable_1="F" variable_2="F"/>
+    <map_variables variable_1="ca_o" variable_2="ca_o"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="ik1"/>
+    <map_variables variable_1="k_o" variable_2="k_o"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="ikr"/>
+    <map_variables variable_1="k_o" variable_2="k_o"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="inaca"/>
+    <map_variables variable_1="ca_o" variable_2="ca_o"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+    <map_variables variable_1="na_o" variable_2="na_o"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="inak"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+    <map_variables variable_1="k_o" variable_2="k_o"/>
+    <map_variables variable_1="na_o" variable_2="na_o"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="ito2"/>
+    <map_variables variable_1="Clo" variable_2="Clo"/>
+    <map_variables variable_1="F" variable_2="F"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="rev"/>
+    <map_variables variable_1="Clo" variable_2="Clo"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+    <map_variables variable_1="k_o" variable_2="k_o"/>
+    <map_variables variable_1="na_o" variable_2="na_o"/>
+  </connection>
+  <connection>
+    <map_components component_1="cell" component_2="serca"/>
+    <map_variables variable_1="F" variable_2="F"/>
+    <map_variables variable_1="ca_o" variable_2="ca_o"/>
+    <map_variables variable_1="frt" variable_2="frt"/>
+  </connection>
+  <connection>
+    <map_components component_1="chloride" component_2="conc"/>
+    <map_variables variable_1="clont" variable_2="clont"/>
+  </connection>
+  <connection>
+    <map_components component_1="chloride" component_2="iclb"/>
+    <map_variables variable_1="IClb" variable_2="IClb"/>
+  </connection>
+  <connection>
+    <map_components component_1="chloride" component_2="ito2"/>
+    <map_variables variable_1="Ito2" variable_2="Ito2"/>
+  </connection>
+  <connection>
+    <map_components component_1="chloride" component_2="membrane"/>
+    <map_variables variable_1="clont_v" variable_2="clont_v"/>
+  </connection>
+  <connection>
+    <map_components component_1="chloride" component_2="stimulus"/>
+    <map_variables variable_1="In" variable_2="In"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="ctrans"/>
+    <map_variables variable_1="CTKCl" variable_2="CTKCl"/>
+    <map_variables variable_1="CTNaCl" variable_2="CTNaCl"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="engine"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="ical"/>
+    <map_variables variable_1="ICaL" variable_2="ICaL"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="inaca"/>
+    <map_variables variable_1="INaCa" variable_2="INaCa"/>
+    <map_variables variable_1="na_i" variable_2="na_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="inak"/>
+    <map_variables variable_1="na_i" variable_2="na_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="irel"/>
+    <map_variables variable_1="Irel" variable_2="Irel"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="ito2"/>
+    <map_variables variable_1="CL_i" variable_2="CL_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="potassium"/>
+    <map_variables variable_1="kiont" variable_2="kiont"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="rev"/>
+    <map_variables variable_1="CL_i" variable_2="CL_i"/>
+    <map_variables variable_1="k_i" variable_2="k_i"/>
+    <map_variables variable_1="na_i" variable_2="na_i"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="serca"/>
+    <map_variables variable_1="ICab" variable_2="ICab"/>
+    <map_variables variable_1="IpCa" variable_2="IpCa"/>
+    <map_variables variable_1="idiff" variable_2="idiff"/>
+    <map_variables variable_1="ileak" variable_2="ileak"/>
+    <map_variables variable_1="itr" variable_2="itr"/>
+    <map_variables variable_1="iup" variable_2="iup"/>
+    <map_variables variable_1="nsr" variable_2="nsr"/>
+  </connection>
+  <connection>
+    <map_components component_1="conc" component_2="sodium"/>
+    <map_variables variable_1="naiont" variable_2="naiont"/>
+  </connection>
+  <connection>
+    <map_components component_1="ctrans" component_2="rev"/>
+    <map_variables variable_1="ECl" variable_2="ECl"/>
+    <map_variables variable_1="EK" variable_2="EK"/>
+    <map_variables variable_1="ENa" variable_2="ENa"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="ical"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="ikr"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="iks"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="ina"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="inal"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="irel"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="ito"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="ito2"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="membrane"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="engine" component_2="stimulus"/>
+    <map_variables variable_1="time" variable_2="time"/>
+  </connection>
+  <connection>
+    <map_components component_1="ical" component_2="irel"/>
+    <map_variables variable_1="ICaL" variable_2="ICaL"/>
+  </connection>
+  <connection>
+    <map_components component_1="ical" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ical" component_2="serca"/>
+    <map_variables variable_1="gacao" variable_2="gacao"/>
+  </connection>
+  <connection>
+    <map_components component_1="iclb" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="iclb" component_2="rev"/>
+    <map_variables variable_1="ECl" variable_2="ECl"/>
+  </connection>
+  <connection>
+    <map_components component_1="ik1" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ik1" component_2="potassium"/>
+    <map_variables variable_1="IK1" variable_2="IK1"/>
+  </connection>
+  <connection>
+    <map_components component_1="ik1" component_2="rev"/>
+    <map_variables variable_1="EK" variable_2="EK"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikp" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikp" component_2="potassium"/>
+    <map_variables variable_1="IKp" variable_2="IKp"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikp" component_2="rev"/>
+    <map_variables variable_1="EK" variable_2="EK"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikr" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikr" component_2="potassium"/>
+    <map_variables variable_1="IKr" variable_2="IKr"/>
+  </connection>
+  <connection>
+    <map_components component_1="ikr" component_2="rev"/>
+    <map_variables variable_1="EK" variable_2="EK"/>
+  </connection>
+  <connection>
+    <map_components component_1="iks" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="iks" component_2="potassium"/>
+    <map_variables variable_1="IKs" variable_2="IKs"/>
+  </connection>
+  <connection>
+    <map_components component_1="iks" component_2="rev"/>
+    <map_variables variable_1="EKs" variable_2="EKs"/>
+    <map_variables variable_1="prnak" variable_2="prnak"/>
+  </connection>
+  <connection>
+    <map_components component_1="ina" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ina" component_2="rev"/>
+    <map_variables variable_1="ENa" variable_2="ENa"/>
+  </connection>
+  <connection>
+    <map_components component_1="ina" component_2="sodium"/>
+    <map_variables variable_1="INa" variable_2="INa"/>
+  </connection>
+  <connection>
+    <map_components component_1="inaca" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="inaca" component_2="sodium"/>
+    <map_variables variable_1="INaCa" variable_2="INaCa"/>
+  </connection>
+  <connection>
+    <map_components component_1="inak" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="inak" component_2="potassium"/>
+    <map_variables variable_1="INaK" variable_2="INaK"/>
+  </connection>
+  <connection>
+    <map_components component_1="inak" component_2="sodium"/>
+    <map_variables variable_1="INaK" variable_2="INaK"/>
+  </connection>
+  <connection>
+    <map_components component_1="inal" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="inal" component_2="rev"/>
+    <map_variables variable_1="ENa" variable_2="ENa"/>
+  </connection>
+  <connection>
+    <map_components component_1="inal" component_2="sodium"/>
+    <map_variables variable_1="INaL" variable_2="INaL"/>
+  </connection>
+  <connection>
+    <map_components component_1="ito" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="ito" component_2="potassium"/>
+    <map_variables variable_1="Ito" variable_2="Ito"/>
+  </connection>
+  <connection>
+    <map_components component_1="ito" component_2="rev"/>
+    <map_variables variable_1="EK" variable_2="EK"/>
+  </connection>
+  <connection>
+    <map_components component_1="ito2" component_2="membrane"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="membrane" component_2="potassium"/>
+    <map_variables variable_1="kiont_v" variable_2="kiont_v"/>
+  </connection>
+  <connection>
+    <map_components component_1="membrane" component_2="serca"/>
+    <map_variables variable_1="V" variable_2="V"/>
+  </connection>
+  <connection>
+    <map_components component_1="membrane" component_2="sodium"/>
+    <map_variables variable_1="naiont" variable_2="naiont"/>
+  </connection>
+  <connection>
+    <map_components component_1="membrane" component_2="stimulus"/>
+    <map_variables variable_1="In" variable_2="In"/>
+  </connection>
+  <connection>
+    <map_components component_1="potassium" component_2="stimulus"/>
+    <map_variables variable_1="In" variable_2="In"/>
+  </connection>
+  <rdf:RDF>
+    <rdf:Description rdf:about="#GK1max">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_inward_rectifier_potassium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#GKrmax">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_rapid_delayed_rectifier_potassium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#GKsmax">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_slow_delayed_rectifier_potassium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#GNa">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_fast_sodium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#GNaL">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_persistent_sodium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#ICaL">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_L_type_calcium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#IK1">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_inward_rectifier_potassium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#IKr">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_rapid_delayed_rectifier_potassium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#IKs">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_slow_delayed_rectifier_potassium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#INa">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_fast_sodium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#INaL">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_persistent_sodium_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#In">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_stimulus_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#Is">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_stimulus_current_amplitude"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#Ito">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_transient_outward_current"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#V">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_voltage"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#duration">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_stimulus_current_duration"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#gitodv">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_transient_outward_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#offset">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_stimulus_current_offset"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#pca">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_L_type_calcium_current_conductance"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#period">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#membrane_stimulus_current_period"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="#time">
+      <bqbiol:is rdf:resource="https://chaste.comlab.ox.ac.uk/cellml/ns/oxford-metadata#time"/>
+    </rdf:Description>
+  </rdf:RDF>
+</model>

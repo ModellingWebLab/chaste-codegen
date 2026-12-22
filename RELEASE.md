@@ -1,5 +1,8 @@
 # Unreleased
 - Drop support for Python 3.9.
+- Fixed the stimulus sign being wrong when currents in dV/dt don't have the same units as the stimulus current. The sign no longer depends on units.
+- Fixed `GetIIonic` using the stimulus amplitude, or missing out currents, in models where units don't match. It is now derived from dV/dt in that case, with a warning to check the units.
+- An error is now given if the tagged stimulus current has no effect on dV/dt.
 
 # Release 0.10.7
 - Added support for Python 3.14.

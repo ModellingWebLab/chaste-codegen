@@ -8,8 +8,6 @@ from pint import DimensionalityError
 from sympy import (
     Derivative,
     Eq,
-    Expr,
-    Float,
     Function,
     simplify,
     sympify,
@@ -63,7 +61,8 @@ def add_conversions(model, use_modifiers=True, skip_chaste_stimulus_conversion=F
                    'cytosolic_calcium_concentration_var', 'membrane_stimulus_current_orig', 'modifiable_parameters',
                    'membrane_capacitance', 'stimulus_params', 'stimulus_equations', 'modifiers', 'modifier_names',
                    'y_derivatives', 'membrane_stimulus_current_converted', 'i_ionic_lhs', 'ionic_vars',
-                   'extended_ionic_vars', 'derivative_equations', 'stimulus_sign', 'dvdt', 'dvdt_eq')
+                   'extended_ionic_vars', 'derivative_equations', 'stimulus_sign', 'dvdt', 'dvdt_eq',
+                   'ionic_vars_incomplete')
     assert all((not hasattr(model, a) for a in attrs_added)), 'Cellmlmanip api contains unexpected attribute'
 
     # Add units needed for conversions
@@ -379,40 +378,32 @@ def _get_y_derivatives(model):
     return derivatives
 
 
-def _stimulus_sign(model, expr_to_check, equations, stimulus_current=None):
-    """ Retreive what sign the stimulus should have given the provided expression and equations. """
-    # Assign temporary values to variables in order to check the stimulus sign.
-    # This will process defining expressions in a breadth first search until the stimulus
-    # current is found.  Each variable that doesn't have its definitions processed will
-    # be given a value as follows:
-    # - stimulus current = 1
-    # - other currents = 0
-    # - other variables = 1
-    # The stimulus current is then negated from the sign expected by Chaste if evaluating
-    # dV/dt gives a positive value.
-    variables = list(expr_to_check.free_symbols)
-    for variable in variables:
-        if stimulus_current != variable:
-            if stimulus_current is not None and\
-                    stimulus_current.units.dimensionality == variable.units.dimensionality:
-                if isinstance(expr_to_check, Expr):
-                    expr_to_check = expr_to_check.xreplace({variable: 0})  # other currents = 0
-            else:
-                # For other variables see if we need to follow their definitions first
-                rhs = next(map(lambda eq: eq.rhs, filter(lambda eq: eq.lhs == variable, equations)), None)
+def _expand_definitions(expr, equations, targets):
+    """ Substitute definitions into expr until it is written directly in terms of targets.
 
-                if rhs is not None and not isinstance(rhs, Float):
-                    expr_to_check = expr_to_check.xreplace({variable: rhs})  # Update definition
-                    variables.extend(rhs.free_symbols)
-                else:
-                    if isinstance(expr_to_check, Expr):
-                        expr_to_check = expr_to_check.xreplace({variable: 1})  # other variables = 1
-    if isinstance(expr_to_check, Expr):
-        expr_to_check = expr_to_check.xreplace({stimulus_current: 1})  # stimulus = 1
-    if isinstance(expr_to_check, Expr):
-        # plug in math functions for sign calculation
-        expr_to_check = expr_to_check.subs(MATH_FUNC_SYMPY_MAPPING)
-    return - 1 if expr_to_check > 0 else 1
+    Only variables that depend on a target are expanded; anything else is left as a symbol. No units are used."""
+    definitions = {eq.lhs: eq.rhs for eq in equations}
+    depends = {target: True for target in targets}
+
+    def depends_on_target(var):
+        if var not in depends:
+            depends[var] = False
+            depends[var] = var in definitions and any(map(depends_on_target, definitions[var].free_symbols))
+        return depends[var]
+
+    expr = sympify(expr)
+    while True:
+        to_expand = {var: definitions[var] for var in expr.free_symbols
+                     if var not in targets and depends_on_target(var)}
+        if not to_expand:
+            return expr
+        expr = sympify(expr.xreplace(to_expand))
+
+
+def _ionic_current_sign(dvdt_rhs):
+    """ Get the sign i_ionic needs so that it when negative it depolarises dV/dt, by evaluating dV/dt with every variable set to 1."""
+    dvdt = sympify(dvdt_rhs.xreplace({var: sympify(1) for var in dvdt_rhs.free_symbols}))
+    return -1 if dvdt.subs(MATH_FUNC_SYMPY_MAPPING) > 0 else 1
 
 
 def _convert_membrane_stimulus_current(model, skip_chaste_stimulus_conversion):
@@ -489,29 +480,52 @@ def _tag_ionic_vars(model):
                                           optimise=False)
             ionic_var_eqs = \
                 [eq for eq in equations for eq in equations
-                 if eq.lhs not in (model.membrane_stimulus_current_orig, stimulus_params)
+                 if eq.lhs is not model.membrane_stimulus_current_orig and eq.lhs not in stimulus_params
                  and model.units.evaluate_units(eq.lhs).dimensionality == dim and eq.lhs is not model.dvdt]
 
             equations = [eq.lhs for eq in equations]
+
+    # The currents were found by their units, so check none were missed: with these currents and the stimulus set to 0
+    # nothing should be left of dV/dt. If something is left, i_ionic is derived from dV/dt instead.
+    model.ionic_vars_incomplete = False
+    if len(model.dvdt_eq) == 1 and model.membrane_stimulus_current_orig is not None:
+        currents = set(eq.lhs for eq in ionic_var_eqs) | {model.membrane_stimulus_current_orig}
+        equations = get_equations_for(model, [model.dvdt], filter_modifiable_parameters_lhs=False, optimise=False)
+        remainder = _expand_definitions(model.dvdt_eq[0].rhs, equations, currents)
+        remainder = sympify(remainder.xreplace({current: sympify(0) for current in currents}))
+        if remainder != 0:
+            model.ionic_vars_incomplete = True
+            ionic_var_eqs = []
+            LOGGER.warning(model.name + ': not all currents in dV/dt have units matching the stimulus current. '
+                           'The ionic current will be derived from dV/dt instead. Please check the units in the model.')
 
     for eq in ionic_var_eqs:
         set_is_metadata(model, eq.lhs, 'ionic-current_chaste_codegen')
 
     assert len(model.dvdt_eq) <= 1, "Multiple dvdt equations found"
     if len(model.dvdt_eq) == 1:
-        model.ionic_stimulus_sign = _stimulus_sign(model, model.dvdt_eq[0].rhs, [], stimulus_current=None)
+        model.ionic_stimulus_sign = _ionic_current_sign(model.dvdt_eq[0].rhs)
     else:
         LOGGER.warning(model.name + ' has no ionic currents you may have trouble generating valid chaste code without.')
         model.ionic_stimulus_sign = 1
 
 
 def _get_stimulus_sign(model):
-    """ Get the stimulus sign prior to any unit conversions"""
-    # get derivative equations
-    d_eqs = get_equations_for(model, _get_y_derivatives(model), filter_modifiable_parameters_lhs=False, optimise=False)
-    if len(model.dvdt_eq) == 0:
+    """ Get the stimulus sign prior to any unit conversions
+
+    Compares dV/dt with the stimulus at 1 and at 0, with everything else fixed at 1. This does not depend on units.
+    The stimulus is negated if increasing it increases dV/dt, as Chaste's stimulus is negative when depolarising."""
+    stimulus = model.membrane_stimulus_current_orig
+    if len(model.dvdt_eq) == 0 or stimulus is None:
         return 1
-    return _stimulus_sign(model, model.dvdt_eq[0].rhs, d_eqs, stimulus_current=model.membrane_stimulus_current_orig)
+    equations = get_equations_for(model, [model.dvdt], filter_modifiable_parameters_lhs=False, optimise=False)
+    dvdt = _expand_definitions(model.dvdt_eq[0].rhs, equations, {stimulus})
+    dvdt = sympify(dvdt.xreplace({var: sympify(1) for var in dvdt.free_symbols if var != stimulus}))
+    on, off = (sympify(dvdt.xreplace({stimulus: sympify(value)})).subs(MATH_FUNC_SYMPY_MAPPING) for value in (1, 0))
+    change = (on - off).evalf()
+    if not change.is_real or change == 0:
+        raise CodegenError('Could not determine the sign of membrane_stimulus_current from its effect on dV/dt.')
+    return -1 if change > 0 else 1
 
 
 def _get_ionic_vars(model, skip_chaste_stimulus_conversion=False):
@@ -532,6 +546,14 @@ def _get_ionic_vars(model, skip_chaste_stimulus_conversion=False):
 
         i_ionic_rhs += factor * var
     i_ionic_rhs = simplify(i_ionic_rhs * model.ionic_stimulus_sign)  # clean up equation
+
+    if model.ionic_vars_incomplete:
+        # C dV/dt = -(i_ionic + i_stim). V is in mV and time in ms by now so dV/dt is in uA_per_uF
+        # The stimulus is set to 0 in _get_extended_ionic_vars
+        dvdt_rhs = next(eq.rhs for eq in model.equations
+                        if isinstance(eq.lhs, Derivative) and eq.lhs.args[0] == model.membrane_voltage_var)
+        capacitance = 1 if skip_chaste_stimulus_conversion else model._config_capacitance_call
+        i_ionic_rhs = simplify(-dvdt_rhs * capacitance)
 
     i_ionic_eq = Eq(i_ionic_lhs, i_ionic_rhs)
     model.add_equation(i_ionic_eq)
